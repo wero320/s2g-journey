@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space to Grow — Company Journey VDR</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0eb;
+    --white: #ffffff;
+    --teal: #2ec4b6;
+    --teal-light: #e8faf9;
+    --teal-mid: #b8f0ec;
+    --purple: #a78bfa;
+    --purple-dark: #7c3aed;
+    --purple-light: #ede9fe;
+    --orange: #f97316;
+    --orange-light: #fff0e6;
+    --navy: #1e2a4a;
+    --navy-mid: #2d3f6b;
+    --text: #1e2a4a;
+    --text-soft: #5a6a8a;
+    --mint: #d1fae5;
+    --peach: #fde8d8;
+    --lavender: #e8e4f8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--white);
+    padding: 64px 48px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-radius: 0 0 40px 40px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: var(--teal-mid);
+    opacity: 0.35;
+    top: -200px; right: -150px;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: var(--purple-light);
+    opacity: 0.5;
+    bottom: -180px; left: -100px;
+  }
+
+  .hero-inner { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--lavender);
+    color: var(--purple-dark);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+
+  .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--purple-dark); display: block; }
+
+  .hero h1 {
+    font-family: 'Nunito', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--teal);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--text-soft);
+    font-weight: 500;
+    margin-bottom: 40px;
+  }
+
+  .hero-pills {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pill.teal { background: var(--teal); color: white; }
+  .pill.purple { background: var(--purple-light); color: var(--purple-dark); }
+  .pill.orange { background: var(--peach); color: var(--orange); }
+  .pill.mint { background: var(--mint); color: #065f46; }
+
+  /* ─── WRAPPER ─── */
+  .wrapper { max-width: 1100px; margin: 0 auto; padding: 56px 32px 80px; }
+
+  /* ─── STATS ROW ─── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 64px;
+  }
+
+  @media (max-width: 640px) { .stats-row { grid-template-columns: repeat(2,1fr); } }
+
+  .stat-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 2px 16px rgba(30,42,74,0.06);
+  }
+
+  .stat-num {
+    font-family: 'Nunito', sans-serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--teal);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-soft);
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .phase-num-big {
+    font-family: 'Nunito', sans-serif;
+    font-size: 80px;
+    font-weight: 900;
+    line-height: 1;
+    color: rgba(30,42,74,0.07);
+    user-select: none;
+  }
+
+  .phase-text-block { flex: 1; }
+
+  .phase-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 4px;
+  }
+
+  .phase-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .phase-years {
+    background: var(--navy);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border-radius: 100px;
+    align-self: center;
+    white-space: nowrap;
+  }
+
+  /* ─── CARDS ─── */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 8px;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 2px 16px rgba(30,42,74,0.06);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(30,42,74,0.12);
+  }
+
+  .card-accent-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  .card-date {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+  }
+
+  .card-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+
+  .card-body {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-soft);
+  }
+
+  .card-chip {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  /* color variants */
+  .card.teal-card { border-top: 4px solid var(--teal); }
+  .card.purple-card { border-top: 4px solid var(--purple); }
+  .card.orange-card { border-top: 4px solid var(--orange); }
+  .card.navy-card { border-top: 4px solid var(--navy); }
+
+  .chip-teal { background: var(--teal-light); color: #0f766e; }
+  .chip-purple { background: var(--purple-light); color: var(--purple-dark); }
+  .chip-orange { background: var(--orange-light); color: var(--orange); }
+  .chip-navy { background: var(--lavender); color: var(--navy); }
+
+  /* WIDE CARD */
+  .card.wide { grid-column: span 2; background: var(--teal); color: white; border-top: none; }
+  .card.wide .card-date { color: rgba(255,255,255,0.7); }
+  .card.wide .card-title { color: white; font-size: 20px; }
+  .card.wide .card-body { color: rgba(255,255,255,0.85); }
+  .card.wide .card-chip { background: rgba(255,255,255,0.2); color: white; }
+
+  @media (max-width: 640px) { .card.wide { grid-column: span 1; } }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    height: 2px;
+    background: linear-gradient(to right, var(--teal), var(--purple), transparent);
+    border-radius: 99px;
+    margin: 56px 0;
+    opacity: 0.25;
+  }
+
+  /* ─── MILESTONE TIMELINE ─── */
+  .milestone-wrap {
+    background: var(--white);
+    border-radius: 28px;
+    padding: 48px 40px;
+    box-shadow: 0 2px 24px rgba(30,42,74,0.07);
+    margin-top: 56px;
+  }
+
+  .milestone-head {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .milestone-head h2 {
+    font-family: 'Nunito', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .milestone-head p {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-soft);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  /* Vertical timeline */
+  .timeline { position: relative; }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--teal), var(--purple));
+    transform: translateX(-50%);
+    border-radius: 99px;
+    opacity: 0.3;
+  }
+
+  @media (max-width: 660px) {
+    .timeline::before { left: 18px; }
+  }
+
+  .tl-row {
+    display: flex;
+    gap: 0;
+    margin-bottom: 32px;
+    align-items: flex-start;
+  }
+
+  .tl-row:nth-child(even) { flex-direction: row-reverse; }
+
+  @media (max-width: 660px) {
+    .tl-row, .tl-row:nth-child(even) { flex-direction: row; padding-left: 48px; }
+  }
+
+  .tl-box {
+    width: calc(50% - 40px);
+    background: var(--bg);
+    border-radius: 16px;
+    padding: 18px 22px;
+    transition: box-shadow 0.2s;
+  }
+
+  .tl-box:hover { box-shadow: 0 4px 20px rgba(30,42,74,0.1); }
+
+  @media (max-width: 660px) { .tl-box { width: 100%; } }
+
+  .tl-center {
+    width: 80px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    padding-top: 18px;
+  }
+
+  @media (max-width: 660px) {
+    .tl-center { position: absolute; left: 6px; }
+  }
+
+  .tl-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px var(--dot-color, var(--teal));
+    background: var(--dot-color, var(--teal));
+  }
+
+  .tl-empty { width: calc(50% - 40px); }
+  @media (max-width: 660px) { .tl-empty { display: none; } }
+
+  .tl-date {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--dot-color, var(--teal));
+    margin-bottom: 6px;
+  }
+
+  .tl-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .tl-impact {
+    font-size: 12px;
+    color: var(--text-soft);
+    line-height: 1.6;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center;
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 2px solid rgba(30,42,74,0.07);
+  }
+
+  .footer p { font-size: 12px; color: var(--text-soft); font-weight: 600; letter-spacing: 1px; }
+
+  .logo-text {
+    font-family: 'Nunito', sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .logo-text span { color: var(--teal); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Journey of <em>Space to Grow</em></h1>
+    <p class="hero-sub">From Process Automation to a Global AI Agent Ecosystem</p>
+    <div class="hero-pills">
+      <div class="pill teal">🌍 3 Continents</div>
+      <div class="pill purple">🤖 AI Agent Orchestrator</div>
+      <div class="pill orange">🚀 4× YoY Revenue</div>
+      <div class="pill mint">🏆 Google for Startups</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrapper">
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <span class="stat-num">3</span>
+      <span class="stat-label">Continents Active</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" style="color:var(--purple-dark)">5</span>
+      <span class="stat-label">Global Markets</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" style="color:var(--orange)">3</span>
+      <span class="stat-label">Top-10 Employer Pilots</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" style="color:#065f46">4×</span>
+      <span class="stat-label">YoY Revenue Growth</span>
+    </div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="section-header">
+    <div class="phase-num-big">01</div>
+    <div class="phase-text-block">
+      <div class="phase-eyebrow">Phase One</div>
+      <div class="phase-title">Strategic Pivot & Early Recognition</div>
+    </div>
+    <div class="phase-years">2023 – 2024</div>
+  </div>
+
+  <div class="cards">
+    <div class="card navy-card">
+      <div class="card-date"><span class="card-accent-dot" style="background:var(--navy)"></span>Genesis</div>
+      <div class="card-title">Coaching Automation Platform</div>
+      <div class="card-body">Originally launched to automate coaching workflows. Technologically sound — but the team identified a massive scalability gap in the traditional coaching market.</div>
+      <span class="card-chip chip-navy">Origin Story</span>
+    </div>
+
+    <div class="card teal-card">
+      <div class="card-date"><span class="card-accent-dot" style="background:var(--teal)"></span>The Pivot</div>
+      <div class="card-title">AI-Driven Coaching — 24/7 Leadership Development</div>
+      <div class="card-body">Shifted to an AI-native delivery model: always-on, scalable, and margin-accretive — a fundamentally different product from human-hour-constrained incumbents.</div>
+      <span class="card-chip chip-teal">Core Innovation</span>
+    </div>
+
+    <div class="card orange-card">
+      <div class="card-date"><span class="card-accent-dot" style="background:var(--orange)"></span>Q4 2024</div>
+      <div class="card-title">HR Tech Changer & Tech Fest Winner 🏆</div>
+      <div class="card-body">Awarded industry recognition validating the technology direction at the sector level — before the full product launch.</div>
+      <span class="card-chip chip-orange">Industry Award</span>
+    </div>
+
+    <div class="card teal-card">
+      <div class="card-date"><span class="card-accent-dot" style="background:var(--teal)"></span>November 2024</div>
+      <div class="card-title">Google Founders Academy</div>
+      <div class="card-body">Selected for Google for Startups: Founders Academy — the start of a deep, strategic relationship with the Google ecosystem that continued to deepen through 2025.</div>
+      <span class="card-chip chip-teal">Google Partnership</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PHASE 2 -->
+  <div class="section-header">
+    <div class="phase-num-big">02</div>
+    <div class="phase-text-block">
+      <div class="phase-eyebrow">Phase Two</div>
+      <div class="phase-title">Global Validation & Product-Market Fit</div>
+    </div>
+    <div class="phase-years">2025</div>
+  </div>
+
+  <div class="cards">
+    <div class="card wide">
+      <div class="card-date"><span class="card-accent-dot" style="background:rgba(255,255,255,0.5)"></span>March 2025 · CEO-Level Validation</div>
+      <div class="card-title">Meeting with Sundar Pichai — Google CEO 🌐</div>
+      <div class="card-body">Invited to an exclusive meeting with Google CEO Sundar Pichai during his visit to Poland. Global, CEO-level recognition of Space to Grow's AI direction — the highest-tier external validation a startup can receive.</div>
+      <span class="card-chip">Global Recognition</span>
+    </div>
+
+    <div class="card teal-card">
+      <div class="card-date"><span class="card-accent-dot" style="background:var(--teal)"></span>May 2025</div>
+      <div class="card-title">AI Coach Spacy Launch & AON Poland</div>
+      <div class="card-body">Launched the AI Coach Spacy. Delivered a hybrid program for AON Poland — became the blueprint for CEE expansion into Hungary, Romania & Slovakia.</div>
+      <span class="card-chip chip-teal">First Blue Chip</span>
+    </div>
+
+    <div class="card purple-card">
+      <div class="card-date"><span class="card-accent-dot" style="background:var(--purple)"></span>Autumn 2025</div>
+      <div class="card-title">Top 10 Google Startups · PM Presentation 🇵🇱</div>
+      <div class="card-body">Named one of "10 Startups for 10 Years of Google for Startups in Poland." Technology presented directly to the Prime Minister of Poland.</div>
+      <span class="card-chip chip-purple">Government Validation</span>
+    </div>
+
+    <div class="card orange-card">
+      <div class="card-date"><span class="card-accent-dot" style="background:var(--orange)"></span>October 2025</div>
+      <div class="card-title">Spanish Market Entry 🇪🇸</div>
+      <div class="card-body">Secured a 120,000 PLN contract to validate the Spanish market and onboard local coaching talent — first foothold in Western Europe.</div>
+      <span class="card-chip chip-orange">W. Europe Expansion</span>
+    </div>
+
+    <div class="card purple-card">
+      <div class="card-date"><span class="card-accent-dot" style="background:var(--purple)"></span>November 2025</div>
+      <div class="card-title">TBDC Canada Acceleration 🇨🇦</div>
+      <div class="card-body">Accepted into the Toronto Business Development Centre — officially establishing a North American bridgehead for the US and Canadian markets.</div>
+      <span class="card-chip chip-purple">North America Entry</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PHASE 3 -->
+  <div class="section-header">
+    <div class="phase-num-big">03</div>
+    <div class="phase-text-block">
+      <div class="phase-eyebrow">Phase Three</div>
+      <div class="phase-title">AI Orchestration & Predictive Analytics</div>
+    </div>
+    <div class="phase-years">2026</div>
+  </div>
+
+  <div class="cards">
+    <div class="card teal-card">
+      <div class="card-date"><span class="card-accent-dot" style="background:var(--teal)"></span>Early 2026</div>
+      <div class="card-title">Angel Round Secured 💰</div>
+      <div class="card-body">~$540k raised from leading professionals and seasoned angel investors to fuel rapid growth, team expansion and global market development.</div>
+      <span class="card-chip chip-teal">Financing</span>
+    </div>
+
+    <div class="card navy-card">
+      <div class="card-date"><span class="card-accent-dot" style="background:var(--navy)"></span>2026</div>
+      <div class="card-title">Global Advisory Board 🌍</div>
+      <div class="card-body">Elite partner network across India, Kenya, Canada, Poland & UK. Key advisors: Artur Miernik, Olga Grygier-Siddons, Yati Doshi, Sweata Shah-Ostrowska.</div>
+      <span class="card-chip chip-navy">5 Countries</span>
+    </div>
+
+    <div class="card orange-card">
+      <div class="card-date"><span class="card-accent-dot" style="background:var(--orange)"></span>Q1 2026</div>
+      <div class="card-title">Top-10 Employer Pilots</div>
+      <div class="card-body">Active pilots with 3 of Poland's Top 10 largest employers — enterprise-scale proof points for the sales playbook.</div>
+      <span class="card-chip chip-orange">Enterprise Traction</span>
+    </div>
+
+    <div class="card purple-card">
+      <div class="card-date"><span class="card-accent-dot" style="background:var(--purple)"></span>Q1 2026</div>
+      <div class="card-title">AI Agent Orchestrator + Custom RAG 🤖</div>
+      <div class="card-body">Proprietary AI Agents built on organizations' internal knowledge bases. Full evolution into Enterprise BI & Growth system with Predictive Analytics.</div>
+      <span class="card-chip chip-purple">Product Innovation</span>
+    </div>
+  </div>
+
+  <!-- MILESTONE TIMELINE -->
+  <div class="milestone-wrap">
+    <div class="milestone-head">
+      <h2>Key Milestones</h2>
+      <p>VDR Roadmap · Chronological View</p>
+    </div>
+
+    <div class="timeline">
+
+      <div class="tl-row">
+        <div class="tl-box" style="--dot-color: var(--teal)">
+          <div class="tl-date" style="color:var(--teal)">November 2024</div>
+          <div class="tl-title">Google Founders Academy</div>
+          <div class="tl-impact">Strategic alignment with Google's global ecosystem</div>
+        </div>
+        <div class="tl-center"><div class="tl-dot" style="--dot-color:var(--teal)"></div></div>
+        <div class="tl-empty"></div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-empty"></div>
+        <div class="tl-center"><div class="tl-dot" style="--dot-color:#065f46; box-shadow:0 0 0 2px #065f46"></div></div>
+        <div class="tl-box">
+          <div class="tl-date" style="color:#065f46">January 2025</div>
+          <div class="tl-title">AON Poland Pilot</div>
+          <div class="tl-impact">First Global Blue Chip client validation</div>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-box">
+          <div class="tl-date" style="color:var(--purple-dark)">March 2025</div>
+          <div class="tl-title">Meeting with Sundar Pichai</div>
+          <div class="tl-impact">Global CEO-level recognition of AI potential</div>
+        </div>
+        <div class="tl-center"><div class="tl-dot" style="--dot-color:var(--purple-dark); box-shadow:0 0 0 2px var(--purple-dark)"></div></div>
+        <div class="tl-empty"></div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-empty"></div>
+        <div class="tl-center"><div class="tl-dot" style="--dot-color:var(--teal)"></div></div>
+        <div class="tl-box">
+          <div class="tl-date" style="color:var(--teal)">May 2025</div>
+          <div class="tl-title">Launch of AI Coach Spacy</div>
+          <div class="tl-impact">Technology-led margin and scale accelerator</div>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-box">
+          <div class="tl-date" style="color:var(--orange)">Fall 2025</div>
+          <div class="tl-title">Top 10 Google Startups / PM Demo</div>
+          <div class="tl-impact">Government and tech-tier validation in Poland</div>
+        </div>
+        <div class="tl-center"><div class="tl-dot" style="--dot-color:var(--orange); box-shadow:0 0 0 2px var(--orange)"></div></div>
+        <div class="tl-empty"></div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-empty"></div>
+        <div class="tl-center"><div class="tl-dot" style="--dot-color:var(--purple); box-shadow:0 0 0 2px var(--purple)"></div></div>
+        <div class="tl-box">
+          <div class="tl-date" style="color:var(--purple-dark)">November 2025</div>
+          <div class="tl-title">TBDC Canada Acceleration</div>
+          <div class="tl-impact">Official entry into the North American market</div>
+        </div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-box">
+          <div class="tl-date" style="color:#b45309">January 2026</div>
+          <div class="tl-title">Global Expansion & Angel Round</div>
+          <div class="tl-impact">Scaling via partners in India, Kenya, and UK — ~$540k raised</div>
+        </div>
+        <div class="tl-center"><div class="tl-dot" style="--dot-color:#b45309; box-shadow:0 0 0 2px #b45309"></div></div>
+        <div class="tl-empty"></div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-empty"></div>
+        <div class="tl-center"><div class="tl-dot" style="--dot-color:var(--purple-dark); box-shadow:0 0 0 2px var(--purple-dark)"></div></div>
+        <div class="tl-box">
+          <div class="tl-date" style="color:var(--purple-dark)">Q1 2026</div>
+          <div class="tl-title">Predictive AI & Custom RAG</div>
+          <div class="tl-impact">Evolution into a full Enterprise BI & Growth system</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="logo-text">Space to <span>Grow</span></div>
+    <p>Company Journey · 2023–2026 · spacetogrow.io</p>
+  </div>
+
+</div>
+</body>
+</html>
